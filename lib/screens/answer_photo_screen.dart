@@ -95,7 +95,7 @@ class _AnswerPhotoScreenState extends State<AnswerPhotoScreen> {
                     style: const TextStyle(color: AppColors.grey),
                   ),
                   const SizedBox(height: 16),
-                  PointsChip('You earn ★ ${question.points} pts',
+                  PointsChip('You earn ${question.points} pts',
                       color: AppColors.teal),
                 ],
               ),
@@ -132,7 +132,7 @@ class _AnswerPhotoScreenState extends State<AnswerPhotoScreen> {
           else ...[
             FilledButton(
               onPressed: _send,
-              child: Text('Send photo  ·  +★${question.points}'),
+              child: Text('Send photo  ·  +${question.points}'),
             ),
             const SizedBox(height: 12),
             OutlinedButton(

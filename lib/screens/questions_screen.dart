@@ -86,9 +86,9 @@ class _SeekerQuestions extends StatelessWidget {
                     style: const TextStyle(fontWeight: FontWeight.w700)),
                 subtitle: Text(question.prompt),
                 trailing: Chip(
-                  label: Text('★${question.points} to hider'),
+                  label: Text('${question.points} pts'),
                   backgroundColor: AppColors.card2,
-                  labelStyle: const TextStyle(color: AppColors.yellow),
+                  labelStyle: const TextStyle(fontFamily: 'Roboto', color: AppColors.yellow),
                   side: BorderSide.none,
                 ),
                 onTap: (cursed || pending != null)
@@ -118,7 +118,7 @@ class _SeekerQuestions extends StatelessWidget {
       builder: (context) => AlertDialog(
         title: Text(question.title),
         content: Text(
-          '${question.prompt}\n\nThe hider earns ★${question.points} '
+          '${question.prompt}\n\nThe hider earns ${question.points} '
           'for answering.',
         ),
         actions: [
@@ -157,7 +157,7 @@ class _HiderQuestions extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
           child: Align(
             alignment: Alignment.centerLeft,
-            child: PointsChip('★ Your points: ${session.hiderPoints}'),
+            child: PointsChip('Your points: ${session.hiderPoints}'),
           ),
         ),
         if (pending == null)
@@ -192,7 +192,7 @@ class _HiderQuestions extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     PointsChip(
-                      'You earn ★ ${pending.question.points} pts',
+                      'You earn ${pending.question.points} pts',
                       color: AppColors.teal,
                     ),
                     const SizedBox(height: 20),
@@ -235,7 +235,7 @@ List<Widget> _answeredPhotos(GameSession session) {
           child: ListTile(
             leading: const Icon(Icons.photo, color: AppColors.teal),
             title: Text(q.question.title),
-            subtitle: Text('Hider earned ★${q.question.points}'),
+            subtitle: Text('Hider earned ${q.question.points}'),
           ),
         ),
       ),

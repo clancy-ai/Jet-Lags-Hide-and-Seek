@@ -6,7 +6,11 @@ import '../models/game_models.dart';
 /// uses it only locally (distance readouts, own map dot).
 class LocationService {
   Future<bool> ensurePermission() async {
-    if (!await Geolocator.isLocationServiceEnabled()) return false;
+    try {
+      if (!await Geolocator.isLocationServiceEnabled()) return false;
+    } catch (_) {
+      return false; // plugin unavailable (tests, unsupported platform)
+    }
     var permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();

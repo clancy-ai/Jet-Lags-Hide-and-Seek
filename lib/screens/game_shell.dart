@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../game_controller.dart';
-import '../models/game_models.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import 'curse_screens.dart';
@@ -108,7 +107,7 @@ class _TeamScreen extends StatelessWidget {
               leading: PlayerAvatar(session.hider),
               title: Text(session.hider.name),
               subtitle: const Text('Hider (solo)'),
-              trailing: PointsChip('★ ${session.hiderPoints} pts'),
+              trailing: PointsChip('${session.hiderPoints} pts'),
             ),
           ),
         ),

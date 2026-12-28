@@ -14,6 +14,7 @@ class PointsChip extends StatelessWidget {
       label: Text(label),
       backgroundColor: color,
       labelStyle: const TextStyle(
+        fontFamily: 'Roboto',
         color: AppColors.navy,
         fontWeight: FontWeight.w700,
       ),

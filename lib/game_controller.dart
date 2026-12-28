@@ -27,6 +27,7 @@ class GameController extends ChangeNotifier {
   Future<void> createGame() async {
     myRole = PlayerRole.hider;
     final created = await _service.createGame(hostName: myName);
+    session = created;
     _attach(created.code);
   }
 
@@ -34,6 +35,7 @@ class GameController extends ChangeNotifier {
     myRole = role;
     final joined =
         await _service.joinGame(code: code, name: myName, role: role);
+    session = joined;
     _attach(joined.code);
   }
 
@@ -72,6 +74,7 @@ class GameController extends ChangeNotifier {
   void dispose() {
     _sessionSub?.cancel();
     _locationSub?.cancel();
+    _service.dispose();
     super.dispose();
   }
 }

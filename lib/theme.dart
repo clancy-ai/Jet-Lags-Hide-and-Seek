@@ -15,6 +15,7 @@ abstract final class AppColors {
 ThemeData appTheme() {
   final base = ThemeData.dark(useMaterial3: true);
   return base.copyWith(
+    textTheme: base.textTheme.apply(fontFamily: 'Roboto'),
     scaffoldBackgroundColor: AppColors.navy,
     colorScheme: base.colorScheme.copyWith(
       primary: AppColors.yellow,
@@ -33,13 +34,13 @@ ThemeData appTheme() {
         backgroundColor: AppColors.yellow,
         foregroundColor: AppColors.navy,
         minimumSize: const Size.fromHeight(56),
-        textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+        textStyle: const TextStyle(fontFamily: 'Roboto', fontSize: 17, fontWeight: FontWeight.w700),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
     ),
     chipTheme: base.chipTheme.copyWith(
       backgroundColor: AppColors.card2,
-      labelStyle: const TextStyle(color: AppColors.yellow),
+      labelStyle: const TextStyle(fontFamily: 'Roboto', color: AppColors.yellow),
       side: BorderSide.none,
     ),
   );

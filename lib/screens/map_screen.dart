@@ -100,7 +100,7 @@ class MapScreen extends StatelessWidget {
                     ),
                   ),
                   if (controller.isHider)
-                    PointsChip('★ ${session.hiderPoints} pts')
+                    PointsChip('${session.hiderPoints} pts')
                   else
                     const PointsChip('Questions: unlimited'),
                 ],

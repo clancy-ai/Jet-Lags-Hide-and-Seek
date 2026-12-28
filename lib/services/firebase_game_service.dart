@@ -67,4 +67,7 @@ class FirebaseGameService implements GameService {
 
   @override
   Future<ActiveCurse> rollCurse(String code, int dice) async => _todo();
+
+  @override
+  void dispose() {}
 }

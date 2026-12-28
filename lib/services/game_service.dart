@@ -36,6 +36,8 @@ abstract class GameService {
   /// Hider spends points rolling 1 or 2 dice; returns the curse applied
   /// to the whole seeker team.
   Future<ActiveCurse> rollCurse(String code, int dice);
+
+  void dispose() {}
 }
 
 /// In-memory demo: one hider (you, by default) and three simulated
@@ -258,5 +260,11 @@ class DemoGameService implements GameService {
       activeCurse: active,
     );
     return active;
+  }
+
+  @override
+  void dispose() {
+    _drift?.cancel();
+    _controller.close();
   }
 }

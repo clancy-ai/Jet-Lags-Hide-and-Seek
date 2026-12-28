@@ -91,7 +91,7 @@ class _HiderCursesState extends State<_HiderCurses> {
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
           child: Align(
             alignment: Alignment.centerLeft,
-            child: PointsChip('★ Your points: $points'),
+            child: PointsChip('Your points: $points'),
           ),
         ),
         const SizedBox(height: 16),
@@ -108,14 +108,14 @@ class _HiderCursesState extends State<_HiderCurses> {
         const SizedBox(height: 24),
         _RollCard(
           title: 'Roll 1 die',
-          body: '★ ${CurseCatalog.oneDieCost} pts · mild curse '
+          body: '${CurseCatalog.oneDieCost} pts · mild curse '
               '(freeze, silence, detour…)',
           enabled: !_rolling && points >= CurseCatalog.oneDieCost,
           onTap: () => _roll(1),
         ),
         _RollCard(
           title: 'Roll 2 dice',
-          body: '★ ${CurseCatalog.twoDiceCost} pts · intense curse '
+          body: '${CurseCatalog.twoDiceCost} pts · intense curse '
               '(deep freeze, phone lock, blindfold walk…)',
           highlighted: true,
           enabled: !_rolling && points >= CurseCatalog.twoDiceCost,
